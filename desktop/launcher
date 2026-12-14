@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+if [ "${1:-}" = --create-desktop-shortcut ]; then
+    desktop_dir=$HOME/Desktop
+    if command -v xdg-user-dir >/dev/null 2>&1; then
+        desktop_dir=$(xdg-user-dir DESKTOP)
+    fi
+
+    mkdir -p -- "$desktop_dir"
+    shortcut="$desktop_dir/BentoPDF.desktop"
+    if [ ! -e "$shortcut" ] && [ ! -L "$shortcut" ]; then
+        install -m 755 /usr/share/applications/bentopdf.desktop "$shortcut"
+    fi
+    if command -v gio >/dev/null 2>&1; then
+        gio set -t string "$shortcut" metadata::trusted true 2>/dev/null || :
+    fi
+    exit
+fi
+
+exec /usr/lib/bentopdf-desktop/electron "$@"

@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=BentoPDF
+Comment=Merge, split, compress, and convert PDF documents
+Exec=bentopdf
+Icon=bentopdf
+Terminal=false
+Categories=Office;
+StartupNotify=true
+StartupWMClass=bentopdf
+Keywords=PDF;Merge;Split;Compress;OCR;
+Actions=CreateDesktopShortcut;
+
+[Desktop Action CreateDesktopShortcut]
+Name=Create Desktop Shortcut
+Exec=bentopdf --create-desktop-shortcut
