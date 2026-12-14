@@ -9,4 +9,3 @@
 - LibreOffice WASM converter 2.6.0, source and build information at https://github.com/matbeedotcom/libreoffice-document-converter
 - Tesseract.js and its core, as pinned in BentoPDF's lockfile, source at https://github.com/naptha/tesseract.js and https://github.com/naptha/tesseract.js-core
 - English OCR data, traineddata from https://github.com/tesseract-ocr/tessdata_best and distributed through https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng/4.0.0_best_int/
-- Noto Sans Regular (OFL-1.1), source at https://github.com/notofonts/noto-fonts/tree/ffebf8c1ee449e544955a7e813c54f9b73848eac

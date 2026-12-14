@@ -6,7 +6,7 @@ source_dir=$(realpath -- "$desktop/..")
 if [ ! -f "$source_dir/package-lock.json" ]; then
     source_dir=$(realpath -- "$source_dir/bentopdf")
 fi
-output=$(realpath -m -- "${1:-bentopdf-desktop_2.8.12-1_amd64.deb}")
+output=$(realpath -m -- "${1:-bentopdf-desktop_2.8.12-2_amd64.deb}")
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 
@@ -34,7 +34,7 @@ export VITE_TESSERACT_WORKER_URL=app://bentopdf/wasm/ocr/worker.min.js
 export VITE_TESSERACT_CORE_URL=app://bentopdf/wasm/ocr/core
 export VITE_TESSERACT_LANG_URL=app://bentopdf/wasm/ocr/lang-data
 export VITE_TESSERACT_AVAILABLE_LANGUAGES=eng
-export VITE_OCR_FONT_BASE_URL=app://bentopdf/wasm/ocr/fonts
+export VITE_OCR_USE_STANDARD_FONT=true
 
 (
     cd -- "$source_dir"
@@ -50,14 +50,13 @@ export VITE_OCR_FONT_BASE_URL=app://bentopdf/wasm/ocr/fonts
     NODE_OPTIONS=--max-old-space-size=3072 node scripts/generate-i18n-pages.mjs
 
     wasm="$app_site/wasm"
-    mkdir -p "$wasm"/{pymupdf,gs,cpdf,ocr/{core,lang-data,fonts}}
+    mkdir -p "$wasm"/{pymupdf,gs,cpdf,ocr/{core,lang-data}}
     tar -xzf bentopdf-airgap-bundle/bentopdf-pymupdf-wasm-0.11.16.tgz -C "$wasm/pymupdf" --strip-components=1
     tar -xzf bentopdf-airgap-bundle/bentopdf-gs-wasm-0.1.1.tgz -C "$wasm/gs" --strip-components=2 package/assets
     tar -xzf "$desktop/assets/coherentpdf-2.5.5.tgz" -C "$wasm/cpdf" --strip-components=2 package/dist
     cp -- node_modules/tesseract.js/dist/worker.min.js "$wasm/ocr/"
     cp -a -- node_modules/tesseract.js-core/. "$wasm/ocr/core/"
     cp -- "$desktop/assets/eng.traineddata.gz" "$wasm/ocr/lang-data/"
-    cp -- "$desktop/assets/NotoSans-Regular.ttf" "$wasm/ocr/fonts/"
 )
 
 cp -- "$runtime/chrome-sandbox" "$work/chrome-sandbox"

@@ -7,7 +7,7 @@ Install
 Open the .deb in your software installer or run the following command in the
 download folder.
 
-    sudo apt install ./bentopdf-desktop_2.8.12-1_amd64.deb
+    sudo apt install ./bentopdf-desktop_2.8.12-2_amd64.deb
 
 Open BentoPDF from the applications menu. To add a desktop icon, use the
 Create Desktop Shortcut action in your applications menu. You can also run

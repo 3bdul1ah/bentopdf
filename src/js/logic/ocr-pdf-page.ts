@@ -128,7 +128,7 @@ async function runOCR() {
     .checked;
   const embedFullFonts = (
     document.getElementById('ocr-embed-full-fonts') as HTMLInputElement
-  ).checked;
+  )?.checked ?? false;
   const whitelist = (
     document.getElementById('ocr-whitelist') as HTMLInputElement
   ).value;
@@ -306,6 +306,10 @@ onPageReady(async function () {
   const copyBtn = document.getElementById('copy-text-btn');
   const downloadTxtBtn = document.getElementById('download-txt-btn');
   const downloadPdfBtn = document.getElementById('download-searchable-pdf');
+
+  if (import.meta.env.VITE_OCR_USE_STANDARD_FONT === 'true') {
+    document.getElementById('ocr-embed-full-fonts')?.closest('label')?.remove();
+  }
 
   await initI18n();
   populateLanguageList();

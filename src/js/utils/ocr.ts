@@ -259,30 +259,35 @@ export async function performOcr(
       !hasCJK &&
       !sharesLatinFamily;
 
-    let primaryFont: PDFFont;
-    let latinFont: PDFFont;
+    let primaryFont: PDFFont | undefined;
+    let latinFont: PDFFont | undefined;
 
-    try {
-      if (needsSeparateLatinFont) {
-        const [scriptFontBytes, latinFontBytes] = await Promise.all([
-          getFontForLanguage(primaryLang),
-          getFontForLanguage('eng'),
-        ]);
-        primaryFont = await newPdfDoc.embedFont(scriptFontBytes, {
-          subset: !embedFullFonts,
-        });
-        latinFont = await newPdfDoc.embedFont(latinFontBytes, {
-          subset: !embedFullFonts,
-        });
-      } else {
-        const fontBytes = await getFontForLanguage(primaryLang);
-        primaryFont = await newPdfDoc.embedFont(fontBytes, {
-          subset: !embedFullFonts,
-        });
-        latinFont = primaryFont;
+    if (import.meta.env.VITE_OCR_USE_STANDARD_FONT !== 'true') {
+      try {
+        if (needsSeparateLatinFont) {
+          const [scriptFontBytes, latinFontBytes] = await Promise.all([
+            getFontForLanguage(primaryLang),
+            getFontForLanguage('eng'),
+          ]);
+          primaryFont = await newPdfDoc.embedFont(scriptFontBytes, {
+            subset: !embedFullFonts,
+          });
+          latinFont = await newPdfDoc.embedFont(latinFontBytes, {
+            subset: !embedFullFonts,
+          });
+        } else {
+          const fontBytes = await getFontForLanguage(primaryLang);
+          primaryFont = await newPdfDoc.embedFont(fontBytes, {
+            subset: !embedFullFonts,
+          });
+          latinFont = primaryFont;
+        }
+      } catch (e) {
+        console.error('Font loading failed, falling back to Helvetica', e);
       }
-    } catch (e) {
-      console.error('Font loading failed, falling back to Helvetica', e);
+    }
+
+    if (!primaryFont || !latinFont) {
       primaryFont = await newPdfDoc.embedFont(StandardFonts.Helvetica);
       latinFont = primaryFont;
     }
